@@ -6,12 +6,12 @@
 # Order matters: the last matching pattern takes precedence.
 
 # Default owner for everything in the repo
-*                       @ShiloSmith
+*                       @shilojeyaraj
 
 # Infrastructure & CI
-/.github/               @ShiloSmith
-/Dockerfile             @ShiloSmith
-/docker-compose.yml     @ShiloSmith
+/.github/               @shilojeyaraj
+/Dockerfile             @shilojeyaraj
+/docker-compose.yml     @shilojeyaraj
 
 # Documentation
-/docs/                  @ShiloSmith
+/docs/                  @shilojeyaraj

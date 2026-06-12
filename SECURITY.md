@@ -18,7 +18,7 @@ maintained older release lines.
 Instead, report it privately via one of:
 
 - **Email:** shilo@coincidencelabs.com
-- **GitHub:** [Private vulnerability reporting](https://github.com/ShiloSmith/Brain-Brawl/security/advisories/new)
+- **GitHub:** [Private vulnerability reporting](https://github.com/shilojeyaraj/Brain-Battle/security/advisories/new)
   (Security → Advisories → Report a vulnerability)
 
 Please include:

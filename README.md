@@ -2,8 +2,8 @@
 
 **AI-powered multiplayer study platform** — upload documents, generate study notes and quizzes with AI, then compete with friends in real-time.
 
-[![CI](https://github.com/ShiloSmith/Brain-Brawl/actions/workflows/ci.yml/badge.svg)](https://github.com/ShiloSmith/Brain-Brawl/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/ShiloSmith/Brain-Brawl/actions/workflows/codeql.yml/badge.svg)](https://github.com/ShiloSmith/Brain-Brawl/actions/workflows/codeql.yml)
+[![CI](https://github.com/shilojeyaraj/Brain-Battle/actions/workflows/ci.yml/badge.svg)](https://github.com/shilojeyaraj/Brain-Battle/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/shilojeyaraj/Brain-Battle/actions/workflows/codeql.yml/badge.svg)](https://github.com/shilojeyaraj/Brain-Battle/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ## Live Demo
@@ -56,7 +56,7 @@
 ### Install
 
 ```bash
-git clone https://github.com/ShiloSmith/Brain-Brawl.git
+git clone https://github.com/shilojeyaraj/Brain-Battle.git
 cd Brain-Brawl
 npm install
 ```

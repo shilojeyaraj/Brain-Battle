@@ -31,5 +31,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Initial public version of Brain Battle: AI study notes, quiz generation,
   real-time multiplayer rooms, clans/classrooms, gamification, and anti-cheat.
 
-[Unreleased]: https://github.com/ShiloSmith/Brain-Brawl/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/ShiloSmith/Brain-Brawl/releases/tag/v0.1.0
+[Unreleased]: https://github.com/shilojeyaraj/Brain-Battle/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/shilojeyaraj/Brain-Battle/releases/tag/v0.1.0
