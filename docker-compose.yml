@@ -1,0 +1,47 @@
+# Local container setup for Brain Battle.
+#
+# In production the app uses Supabase (managed Postgres). This compose file runs
+# the app alongside a local Postgres instance so you can develop the container
+# end-to-end without external services. Treat `postgres` here as a stub for the
+# managed database.
+#
+#   docker compose up --build
+#
+# Environment values are read from your local `.env.local` (never committed).
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - '3000:3000'
+    env_file:
+      - .env.local
+    environment:
+      NODE_ENV: production
+      # Point the app at the bundled Postgres service for local runs
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/brainbattle
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: brainbattle
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  db-data:

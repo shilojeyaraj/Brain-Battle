@@ -3,6 +3,8 @@
 **AI-powered multiplayer study platform** — upload documents, generate study notes and quizzes with AI, then compete with friends in real-time.
 
 [![CI](https://github.com/ShiloSmith/Brain-Brawl/actions/workflows/ci.yml/badge.svg)](https://github.com/ShiloSmith/Brain-Brawl/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/ShiloSmith/Brain-Brawl/actions/workflows/codeql.yml/badge.svg)](https://github.com/ShiloSmith/Brain-Brawl/actions/workflows/codeql.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ## Live Demo
 
@@ -11,7 +13,7 @@
 <!-- Add a screenshot or GIF here when available -->
 <!-- ![Brain Battle Dashboard](docs/assets/screenshot-dashboard.png) -->
 
-> **Demo video:** [Watch a 2-minute walkthrough](https://brain-battle.app) *(coming soon)*
+> **Demo video:** [Watch a 2-minute walkthrough](https://brain-battle.app) _(coming soon)_
 
 ---
 
@@ -29,16 +31,16 @@
 
 ## Tech Stack
 
-| Layer | Technology |
-|-------|-----------|
-| Framework | **Next.js 15** (App Router, TypeScript) |
-| UI | **Tailwind CSS 4**, Radix UI, Framer Motion |
-| Database | **Supabase** (PostgreSQL + pgvector + Realtime) |
-| AI | **Moonshot Kimi K2** for notes/quiz generation, OpenAI embeddings |
-| Auth | Custom session-based auth with bcrypt, WebAuthn/MFA support |
-| Payments | **Stripe** (subscriptions, checkout, webhooks) |
-| Monitoring | Sentry (errors), PostHog (analytics) |
-| CI/CD | GitHub Actions, Vercel |
+| Layer      | Technology                                                        |
+| ---------- | ----------------------------------------------------------------- |
+| Framework  | **Next.js 15** (App Router, TypeScript)                           |
+| UI         | **Tailwind CSS 4**, Radix UI, Framer Motion                       |
+| Database   | **Supabase** (PostgreSQL + pgvector + Realtime)                   |
+| AI         | **Moonshot Kimi K2** for notes/quiz generation, OpenAI embeddings |
+| Auth       | Custom session-based auth with bcrypt, WebAuthn/MFA support       |
+| Payments   | **Stripe** (subscriptions, checkout, webhooks)                    |
+| Monitoring | Sentry (errors), PostHog (analytics)                              |
+| CI/CD      | GitHub Actions, Vercel                                            |
 
 ---
 
@@ -69,14 +71,14 @@ cp .env.local.example .env.local
 
 Required variables:
 
-| Variable | Description |
-|----------|-------------|
-| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anonymous key |
-| `SUPABASE_SERVICE_ROLE_KEY` | Supabase service role key |
-| `MOONSHOT_API_KEY` | Moonshot AI API key |
-| `STRIPE_SECRET_KEY` | Stripe secret key (for payments) |
-| `STRIPE_WEBHOOK_SECRET` | Stripe webhook signing secret |
+| Variable                        | Description                      |
+| ------------------------------- | -------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`      | Supabase project URL             |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anonymous key           |
+| `SUPABASE_SERVICE_ROLE_KEY`     | Supabase service role key        |
+| `MOONSHOT_API_KEY`              | Moonshot AI API key              |
+| `STRIPE_SECRET_KEY`             | Stripe secret key (for payments) |
+| `STRIPE_WEBHOOK_SECRET`         | Stripe webhook signing secret    |
 
 ### Database Setup
 
@@ -89,6 +91,18 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
+
+### Run with Docker
+
+A multi-stage `Dockerfile` builds the Next.js standalone server; `docker-compose.yml`
+runs the app alongside a local Postgres for self-hosted / end-to-end local runs:
+
+```bash
+docker compose up --build
+```
+
+The app reads secrets from your local `.env.local` (never committed). In
+production the app uses managed Supabase rather than the bundled Postgres.
 
 ---
 
@@ -135,15 +149,24 @@ npm run test:coverage # Coverage report
 
 ### What's Covered
 
-| Category | Scope | Location |
-|----------|-------|----------|
-| **Unit tests** | XP calculator, quiz evaluator, distillation, validation schemas, error sanitizer, debounce/throttle, retry/circuit breaker, formula formatter | `src/lib/**/*.test.ts` |
-| **Component tests** | Button, Toast system | `src/components/ui/__tests__/` |
-| **Integration tests** | Health API, multiplayer flow, quiz generation API, room creation | `tests/integration/`, `src/app/api/**/*.test.ts` |
+| Category              | Scope                                                                                                                                         | Location                                         |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| **Unit tests**        | XP calculator, quiz evaluator, distillation, validation schemas, error sanitizer, debounce/throttle, retry/circuit breaker, formula formatter | `src/lib/**/*.test.ts`                           |
+| **Component tests**   | Button, Toast system                                                                                                                          | `src/components/ui/__tests__/`                   |
+| **Integration tests** | Health API, multiplayer flow, quiz generation API, room creation                                                                              | `tests/integration/`, `src/app/api/**/*.test.ts` |
+
+### Coverage
+
+CI enforces coverage thresholds on the unit-tested core logic modules (XP,
+quiz evaluation, distillation, validation, retry, formula formatting, and the
+shared UI primitives) — currently **~91% statements / ~95% lines** across that
+scope. UI pages, API routes, and framework glue are validated by integration
+tests and the production build rather than line coverage. The exact scope and
+thresholds live in [`jest.config.js`](jest.config.js).
 
 ### Adding Tests
 
-Place test files next to the source file (`foo.test.ts`) or in `__tests__/` directories. Tests automatically run in CI on every push and pull request.
+Place test files next to the source file (`foo.test.ts`) or in `__tests__/` directories. Tests automatically run in CI on every push and pull request. If you add tests for a new logic module, add it to `collectCoverageFrom` in `jest.config.js` so it counts toward the coverage gate.
 
 ---
 
@@ -161,15 +184,15 @@ See [`.github/workflows/ci.yml`](.github/workflows/ci.yml) for the full pipeline
 
 ## Scripts
 
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start dev server |
-| `npm run build` | Production build |
-| `npm run start` | Start production server |
-| `npm run lint` | Run ESLint |
-| `npm test` | Run all tests |
+| Command                 | Description                |
+| ----------------------- | -------------------------- |
+| `npm run dev`           | Start dev server           |
+| `npm run build`         | Production build           |
+| `npm run start`         | Start production server    |
+| `npm run lint`          | Run ESLint                 |
+| `npm test`              | Run all tests              |
 | `npm run test:coverage` | Tests with coverage report |
-| `npm run clean` | Clean build artifacts |
+| `npm run clean`         | Clean build artifacts      |
 
 ---
 
@@ -182,6 +205,24 @@ See [`.github/workflows/ci.yml`](.github/workflows/ci.yml) for the full pipeline
 - **Security** — Input validation (Zod), error sanitization, file content validation (magic numbers), rate limiting, and session-based auth.
 
 ---
+
+## Documentation
+
+- [Architecture overview](docs/ARCHITECTURE.md) — layers, subsystems, and a system diagram.
+- [API reference](docs/API.md) — endpoint conventions and catalog.
+- Deeper feature docs live under [`docs/`](docs/).
+
+## Contributing
+
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for the
+branching strategy, Conventional Commits format, and PR process. A pre-commit hook
+(Husky + lint-staged) formats staged files with Prettier automatically; linting and
+type checks run in CI.
+
+## Security
+
+Found a vulnerability? Please report it privately — see [SECURITY.md](SECURITY.md).
+Do not open a public issue for security problems.
 
 ## License
 

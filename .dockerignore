@@ -1,0 +1,40 @@
+# Dependencies (reinstalled inside the image)
+node_modules
+.pnpm-store
+
+# Build output & caches
+.next
+out
+build
+dist
+coverage
+*.tsbuildinfo
+.swc
+.turbo
+
+# Env & secrets — never copy these into the image
+.env
+.env.*
+!.env.local.example
+
+# Version control & CI
+.git
+.github
+.gitignore
+
+# Editor / OS
+.vscode
+.idea
+.cursor
+.DS_Store
+Thumbs.db
+
+# Docs, tests, and local assets not needed at runtime
+docs
+tests
+*.md
+!README.md
+Slides*.pdf
+
+# Logs
+*.log

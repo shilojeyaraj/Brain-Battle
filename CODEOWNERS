@@ -1,0 +1,17 @@
+# CODEOWNERS
+# These owners are requested for review automatically when someone opens a PR
+# that modifies matching files. See:
+# https://docs.github.com/en/repositories/managing-your-repos-settings-and-features/customizing-your-repository/about-code-owners
+#
+# Order matters: the last matching pattern takes precedence.
+
+# Default owner for everything in the repo
+*                       @ShiloSmith
+
+# Infrastructure & CI
+/.github/               @ShiloSmith
+/Dockerfile             @ShiloSmith
+/docker-compose.yml     @ShiloSmith
+
+# Documentation
+/docs/                  @ShiloSmith

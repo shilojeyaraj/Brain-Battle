@@ -1,0 +1,23 @@
+# Build output & dependencies
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+
+# Lockfiles (managed by package managers)
+package-lock.json
+pnpm-lock.yaml
+
+# Generated / vendored
+next-env.d.ts
+*.tsbuildinfo
+public/
+supabase/
+
+# Archived notes (kept verbatim)
+docs/archive/
+
+# Test fixtures
+tests/fixtures/
