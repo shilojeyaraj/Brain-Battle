@@ -72,7 +72,7 @@
     "next": "^15.5.9",
     "openai": "^6.3.0",
     "pdf-extract-image": "^0.0.3",
-    "pdf-parse": "1.1.1",
+    "pdf-parse": "2.4.5",
     "pdfjs-dist": "4.4.168",
     "postgres": "^3.4.7",
     "posthog-js": "^1.295.0",
