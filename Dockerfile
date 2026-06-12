@@ -14,7 +14,7 @@
 # ----------------------------------------------------------------------------
 # Stage 1: install dependencies (with native build toolchain for canvas)
 # ----------------------------------------------------------------------------
-FROM node:20-bookworm-slim AS deps
+FROM node:26-bookworm-slim AS deps
 WORKDIR /app
 
 # Build tools + Cairo/Pango/JPEG/GIF/SVG headers required to compile node-canvas
@@ -30,7 +30,7 @@ RUN npm ci
 # ----------------------------------------------------------------------------
 # Stage 2: build the Next.js app
 # ----------------------------------------------------------------------------
-FROM node:20-bookworm-slim AS builder
+FROM node:26-bookworm-slim AS builder
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 
@@ -43,7 +43,7 @@ RUN npm run build
 # ----------------------------------------------------------------------------
 # Stage 3: minimal runtime image
 # ----------------------------------------------------------------------------
-FROM node:20-bookworm-slim AS runner
+FROM node:26-bookworm-slim AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production \
