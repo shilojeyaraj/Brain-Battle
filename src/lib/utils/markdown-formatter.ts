@@ -25,7 +25,7 @@ function cleanUnicode(text: string): string {
  */
 function formatFormulaForMarkdown(formula: string): string {
   // Clean the formula first
-  let formatted = cleanUnicode(formula)
+  const formatted = cleanUnicode(formula)
   
   // For inline formulas, use backticks
   // For multi-line formulas, use code blocks

@@ -102,7 +102,7 @@ export function formatFormulaToHTML(formula: string): string {
   }
 
   // First, STRIP ALL HTML completely - we'll rebuild it properly
-  let cleanFormula = formula
+  const cleanFormula = formula
     // Remove ALL HTML tags and their content attributes first
     .replace(/<[^>]+>/g, '') // Remove all HTML tags
     // Remove broken attribute patterns (very aggressive)

@@ -51,7 +51,7 @@ describe('PDF Extraction Fallback Logic', () => {
 
     const buffer = Buffer.from('fake pdf data')
     const pdfData = await mockPdfParse(buffer)
-    let textContent = pdfData.text || ''
+    const textContent = pdfData.text || ''
 
     if (textContent.trim().length < 100) {
       pdfjsFallbackCalled = true

@@ -1283,7 +1283,7 @@ function BattleResultsScreen({
               // For open-ended questions, we'll use the stored is_correct from the database
               // since LLM evaluation happens server-side. For now, use fuzzy matching.
               // The server-side evaluation in quiz-results route will have the final say.
-              let isCorrect = fuzzyIsCorrect
+              const isCorrect = fuzzyIsCorrect
               
               // If fuzzy matching failed for open-ended, we could try LLM evaluation here
               // but to avoid extra API calls, we'll trust the server-side evaluation

@@ -313,7 +313,7 @@ export async function POST(request: NextRequest) {
     // Since we're processing new documents from files, we'll skip semantic search
     // This avoids connection errors and focuses on the uploaded file content
     console.log("🔍 [QUIZ API] Skipping semantic search (using uploaded file content)")
-    let relevantChunks: any[] = []
+    const relevantChunks: any[] = []
 
     // Build study context instructions
     let contextInstructions = ""
@@ -902,8 +902,7 @@ CONSTRAINTS:
     ]
 
     let responseStr: string = ''
-    let modelUsed: string
-    const provider: 'moonshot' = 'moonshot'
+    const provider = 'moonshot' as const
 
     // Use Moonshot for quiz generation (via OpenRouter)
     if (process.env.NODE_ENV === 'development') {
@@ -989,7 +988,7 @@ CONSTRAINTS:
           responseStr = JSON.stringify(aiResponse)
       }
     }
-    modelUsed = modelUsedLocal
+    const modelUsed = modelUsedLocal
     
     // Parse the JSON response
     // Strip markdown code blocks if present (fallback for cases where AI still wraps it)
@@ -1150,7 +1149,7 @@ CONSTRAINTS:
         try {
           console.log("🔧 [QUIZ API] Attempting to repair malformed JSON by extracting questions...")
           
-          let repairableJson = cleanedResponse
+          const repairableJson = cleanedResponse
             .replace(/"questions"\s*:\s*":\[{/g, '')
             .replace(/^\{,\s*/, '{')
             .trim()

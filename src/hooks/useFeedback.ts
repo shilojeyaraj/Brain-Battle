@@ -132,7 +132,7 @@ export function useFeedback() {
       audio.addEventListener('error', handleError, { once: true })
       
       // no await to avoid blocking UI thread
-      // eslint-disable-next-line @typescript-eslint/no-floating-promises
+       
       audio.play().catch(() => {
         // If play fails, use fallback
         playBeepFallback(volume)

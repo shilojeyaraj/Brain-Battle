@@ -118,7 +118,7 @@ export const StatsGrid = memo(function StatsGrid({ userProfile: propUserProfile,
     if (propUserProfile === undefined) {
       fetchUserStats()
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+   
   }, [propUserProfile])
 
   // Refresh stats when a quiz completes (event dispatched from battle page)
@@ -131,7 +131,7 @@ export const StatsGrid = memo(function StatsGrid({ userProfile: propUserProfile,
     }
     window.addEventListener('quizCompleted', handler as EventListener)
     return () => window.removeEventListener('quizCompleted', handler as EventListener)
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+   
   }, [propUserProfile])
 
   // 🚀 OPTIMIZATION: Memoize expensive calculations

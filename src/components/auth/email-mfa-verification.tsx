@@ -105,7 +105,7 @@ export function EmailMFAVerification({ email, password }: EmailMFAVerificationPr
   // Auto-send email code on mount
   useEffect(() => {
     sendEmailCode()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [])
 
   return (

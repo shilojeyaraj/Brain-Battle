@@ -131,7 +131,7 @@ export async function registerUser(
         .single()
     }
 
-    let attempt = await attemptInsert(normalizedEmail || null)
+    const attempt = await attemptInsert(normalizedEmail || null)
     userData = attempt.data
     userError = attempt.error
 
