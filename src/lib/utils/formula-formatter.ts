@@ -101,42 +101,45 @@ export function formatFormulaToHTML(formula: string): string {
     return formula || ''
   }
 
-  // First, STRIP ALL HTML completely - we'll rebuild it properly
-  const cleanFormula = formula
-    // Remove ALL HTML tags and their content attributes first
-    .replace(/<[^>]+>/g, '') // Remove all HTML tags
-    // Remove broken attribute patterns (very aggressive)
+  // First, STRIP ALL HTML completely - we'll rebuild it properly below.
+  // Remove tags with a fixpoint loop so that nested or crafted input (e.g.
+  // "<scr<script>ipt>") cannot reconstruct a tag after a single pass. A single
+  // pass of /<[^>]*>/g is an incomplete sanitizer; repeating it until the string
+  // stops changing makes it complete.
+  let stripped = formula
+  let previous: string
+  do {
+    previous = stripped
+    stripped = stripped.replace(/<[^>]*>/g, '')
+  } while (stripped !== previous)
+
+  const cleanFormula = stripped
+    // Remove broken attribute patterns left over from previously-mangled
+    // formatting (e.g. ="text - xs align - baseline", style="...", class="...").
     .replace(/="[^"]*">/g, '') // Remove ="..." >
-    .replace(/="[^"]*"/g, '') // Remove ="..." 
+    .replace(/="[^"]*"/g, '') // Remove ="..."
     .replace(/="[^"]*\s*>/g, '') // Remove ="..." with whitespace before >
-    // Remove attribute fragments with spaces/dashes (like ="text - xs align - baseline")
     .replace(/="[^"]*\s*-\s*[^"]*"/g, '') // Remove attributes with dashes
     .replace(/="[^"]*\s*style\s*=\s*[^"]*"/g, '') // Remove style in attributes
     .replace(/style\s*=\s*"[^"]*"/g, '') // Remove style="..."
-    // Remove CSS property fragments (even without quotes)
     .replace(/vertical\s*-\s*align[^">;]*/g, '') // Remove vertical-align fragments
-    .replace(/text\s*-\s*xs[^">]*/g, '') // Remove text-xs fragments  
+    .replace(/text\s*-\s*xs[^">]*/g, '') // Remove text-xs fragments
     .replace(/align\s*-\s*baseline[^">;]*/g, '') // Remove align-baseline fragments
     .replace(/class\s*=\s*"[^"]*"/g, '') // Remove class="..."
-    // Remove multi-part attribute patterns
     .replace(/="[^"]*\s*-\s*[^"]*\s*-\s*[^"]*"/g, '') // Multi-dash attributes
-    // Remove HTML entities
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
+    // Decode only &amp; — deliberately NOT &lt;/&gt;. Decoding those into raw
+    // angle brackets would resurrect HTML markup; left encoded they render as
+    // literal "<"/">" characters in the browser, which is both correct and safe.
     .replace(/&amp;/g, '&')
     // Remove any remaining = "..." patterns
     .replace(/\s*=\s*"[^"]*"/g, '') // Remove = "..."
     .replace(/\s*=\s*"[^"]*">/g, '') // Remove = "..." >
-    .replace(/\s*style\s*=\s*/g, '') // Remove style= 
+    .replace(/\s*style\s*=\s*/g, '') // Remove style=
     .replace(/\s*vertical\s*-\s*align\s*:\s*[^;"]*/g, '') // Remove vertical-align: value
-    // Remove any remaining HTML-like fragments
-    .replace(/<[^>]*/g, '') // Remove any remaining < tags
-    .replace(/[^>]*>/g, '') // Remove any remaining > tags
-    // Defense-in-depth: drop ANY residual angle brackets so no HTML element
-    // (e.g. an unclosed `<script`, or one reconstructed from decoded entities
-    // above) can survive into the markup we rebuild below. All display tags are
-    // regenerated from a controlled marker allowlist, so the source string never
-    // needs literal angle brackets. This makes the sanitization complete.
+    // Drop ANY residual angle brackets (a single-character strip, so it cannot
+    // itself be defeated) so no HTML element can survive into the markup we
+    // rebuild below. All display tags are regenerated from a controlled marker
+    // allowlist, so the source string never needs literal angle brackets.
     .replace(/[<>]/g, '')
     // Clean up multiple spaces and normalize
     .replace(/\s+/g, ' ')
