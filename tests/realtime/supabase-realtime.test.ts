@@ -431,7 +431,7 @@ describe('Supabase Realtime Functionality', () => {
     })
 
     it('should update room player count on member changes', () => {
-      let room = {
+      const room = {
         id: 'room-1',
         current_players: 2,
         max_players: 4

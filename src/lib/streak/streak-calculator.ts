@@ -326,7 +326,7 @@ async function calculateStreakManually(
     // Calculate streak
     const sortedDates = Array.from(dates).sort().reverse() // Most recent first
     let streak = 0
-    let checkDate = new Date(today)
+    const checkDate = new Date(today)
     const isActiveToday = sortedDates[0] === today.toISOString().split('T')[0]
 
     // Count consecutive days from today backwards (with 48-hour grace period)

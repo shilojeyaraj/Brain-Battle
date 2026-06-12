@@ -108,7 +108,7 @@ export async function POST(request: NextRequest) {
         // Create new session with provided ID (if valid UUID)
         // Use schema.sql columns only (no session_name, time_limit, is_active)
         // Try with notes_id first, fallback without it if schema cache is stale
-        let createPayload: any = {
+        const createPayload: any = {
             id: sessionId,
           room_id: null, // Singleplayer
             total_questions: totalQuestions,
@@ -191,7 +191,7 @@ export async function POST(request: NextRequest) {
     } else {
       // Create new session without provided ID
       // Try with notes_id first, fallback without it if schema cache is stale
-      let createPayload: any = {
+      const createPayload: any = {
         room_id: null, // Singleplayer
         total_questions: totalQuestions,
         status: 'complete',

@@ -773,11 +773,7 @@ export async function POST(req: NextRequest) {
     }
     
     const notesGenerationStart = Date.now()
-    let content: string
-    let responseId: string
-    let modelUsed: string
-    let usage: { prompt_tokens: number; completion_tokens: number; total_tokens: number }
-    let provider: 'moonshot' = 'moonshot'
+    const provider = 'moonshot' as const
 
     // Build compact prompts using shared rules + distillation
     const rules = await getPromptRules()
@@ -857,10 +853,10 @@ CRITICAL REQUIREMENTS:
       maxTokens: 16000,
     })
 
-    content = response.content
-    responseId = response.id
-    modelUsed = response.model
-    usage = response.usage
+    const content = response.content
+    const responseId = response.id
+    const modelUsed = response.model
+    const usage = response.usage
     // MEMORY ARCHITECTURE: Track token usage
     if (usage) {
       totalTokensUsed = (usage.total_tokens || 0) + totalTokensUsed

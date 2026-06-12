@@ -72,7 +72,7 @@ function DashboardHeaderContent({ onToggleStats, showStats }: DashboardHeaderCon
 
     fetchUserId()
     // Run only once on mount
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [])
 
   // Memoize user profile fetching to prevent unnecessary API calls

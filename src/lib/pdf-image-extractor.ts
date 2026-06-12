@@ -71,7 +71,7 @@ export async function extractImagesFromPDF(
     const extractedImages: ExtractedImage[] = []
     
     // Try to get page information from pdfjs-dist (serverless-safe config)
-    let pageInfo: { [key: number]: number } = {}
+    const pageInfo: { [key: number]: number } = {}
     try {
       const { getPdfjsLib, SERVERLESS_PDF_OPTIONS } = await import('@/lib/pdfjs-config')
       const pdfjsLib = await getPdfjsLib()

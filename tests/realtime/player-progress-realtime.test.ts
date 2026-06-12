@@ -20,7 +20,7 @@ describe('Player Progress Realtime Updates', () => {
     })
 
     it('should update correct answer count when player answers correctly', () => {
-      let progress = {
+      const progress = {
         user_id: 'user-1',
         correct_count: 5,
         total_answered: 6
@@ -72,7 +72,7 @@ describe('Player Progress Realtime Updates', () => {
     })
 
     it('should update score when receiving realtime progress update', () => {
-      let playerScores: Record<string, number> = {
+      const playerScores: Record<string, number> = {
         'user-1': 60,
         'user-2': 50,
         'user-3': 70
@@ -118,7 +118,7 @@ describe('Player Progress Realtime Updates', () => {
     })
 
     it('should update leaderboard when player scores change', () => {
-      let leaderboard = [
+      const leaderboard = [
         { user_id: 'user-1', score: 100 },
         { user_id: 'user-2', score: 80 },
         { user_id: 'user-3', score: 60 }

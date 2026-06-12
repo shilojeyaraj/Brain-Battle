@@ -57,7 +57,7 @@ const container = {
 
 const item = {
   hidden: { opacity: 0, y: 16 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: "easeOut" } },
+  show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: "easeOut" as const } },
 }
 
 // 🚀 OPTIMIZATION: Memoize common animation variants
@@ -71,7 +71,7 @@ const fadeInUpViewport = {
   initial: { opacity: 0, y: 16 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, margin: "-50px" },
-  transition: { duration: 0.4, ease: "easeOut" }
+  transition: { duration: 0.4, ease: "easeOut" as const }
 }
 
 const features = [
@@ -1119,11 +1119,11 @@ export default function HomePage() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: idx * 0.1 }}
                   whileHover={{
-                    y: -8,
+                    y: -6,
                     transition: {
-                      type: "spring",
-                      stiffness: 100,
-                      damping: 10,
+                      type: "tween",
+                      ease: "easeOut",
+                      duration: 0.2,
                     },
                   }}
                   className="relative rounded-2xl p-6 pt-8 border border-slate-700/60 bg-slate-900/85 hover:border-blue-300/50 transition-colors shadow-lg shadow-black/20 flex flex-col"

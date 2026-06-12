@@ -85,10 +85,15 @@ export function useRequireAuthRedirect() {
     return async () => false
   }
   
+  /* eslint-disable react-hooks/rules-of-hooks --
+     Intentional SSR guard: this function returns early on the server (above), so
+     these client-only navigation hooks are only ever called on the client.
+     Refactor candidate (e.g. a top-level dynamic import) if revisited. */
   const { useRouter, usePathname, useSearchParams } = require("next/navigation")
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
+  /* eslint-enable react-hooks/rules-of-hooks */
   
   return () => requireAuthOrRedirect(router, pathname, searchParams)
 }

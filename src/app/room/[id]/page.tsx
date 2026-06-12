@@ -589,7 +589,7 @@ export default function RoomPage() {
       
       return () => clearTimeout(timer)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [room, isHost, currentUserId, searchParams, isStartingQuiz, loading])
 
   // Cleanup on unmount

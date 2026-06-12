@@ -57,7 +57,7 @@ export class PatternMemory {
       const adminClient = createAdminClient()
 
       // Query patterns by type
-      let query = adminClient
+      const query = adminClient
         .from('pattern_memory')
         .select('*')
         .eq('pattern_type', patternType)
