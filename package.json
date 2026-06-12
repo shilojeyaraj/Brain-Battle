@@ -31,7 +31,7 @@
     "test:all": "pnpm test:pdf-extract -- --file \"tests/fixtures/Slides - Ch.6.4-6.10-A-2024.pdf\" && pnpm test:notes-gen -- --file \"tests/fixtures/Slides - Ch.6.4-6.10-A-2024.pdf\" --topic \"Mechanics\" --difficulty \"medium\""
   },
   "dependencies": {
-    "@napi-rs/canvas": "^0.1.82",
+    "@napi-rs/canvas": "^1.0.0",
     "@phosphor-icons/react": "^2.1.10",
     "@radix-ui/react-avatar": "^1.1.10",
     "@radix-ui/react-dialog": "^1.1.15",
