@@ -42,6 +42,27 @@ describe('formatFormulaToHTML', () => {
     expect(result).not.toContain('<b>')
   })
 
+  // Security regression: the output is rendered as HTML, so no attacker-supplied
+  // markup may survive. The only angle brackets in the result must come from the
+  // controlled <sub>/<sup> markup this function rebuilds itself.
+  it('neutralizes HTML/script injection payloads', () => {
+    const payloads = [
+      '<script>alert(1)</script>',
+      '<img src=x onerror=alert(1)>',
+      '&lt;script&gt;alert(1)&lt;/script&gt;', // encoded form must not be decoded into a live tag
+      '<scr<script>ipt>alert(1)</script>',
+      '<svg/onload=alert(1)>',
+    ]
+    for (const payload of payloads) {
+      const result = formatFormulaToHTML(payload)
+      expect(result.toLowerCase()).not.toContain('<script')
+      expect(result.toLowerCase()).not.toContain('onerror')
+      expect(result.toLowerCase()).not.toContain('onload')
+      // No stray opening bracket may remain other than the rebuilt sub/sup tags
+      expect(result).not.toMatch(/<(?!\/?su[bp]\b)/i)
+    }
+  })
+
   it('converts underscore subscripts', () => {
     const result = formatFormulaToHTML('D_i')
     expect(result).toContain('<sub')

@@ -132,6 +132,12 @@ export function formatFormulaToHTML(formula: string): string {
     // Remove any remaining HTML-like fragments
     .replace(/<[^>]*/g, '') // Remove any remaining < tags
     .replace(/[^>]*>/g, '') // Remove any remaining > tags
+    // Defense-in-depth: drop ANY residual angle brackets so no HTML element
+    // (e.g. an unclosed `<script`, or one reconstructed from decoded entities
+    // above) can survive into the markup we rebuild below. All display tags are
+    // regenerated from a controlled marker allowlist, so the source string never
+    // needs literal angle brackets. This makes the sanitization complete.
+    .replace(/[<>]/g, '')
     // Clean up multiple spaces and normalize
     .replace(/\s+/g, ' ')
     .trim()

@@ -84,6 +84,15 @@ jobs:
 
       - name: Build
         run: npm run build
+        # Placeholder values are used when repo secrets are not configured. The
+        # CI build only compiles and type-checks the app; it is never deployed
+        # (Vercel runs the real production build with real secrets). These dummies
+        # satisfy the module-level env validation in src/lib/env.ts and the
+        # SESSION_SECRET guard in src/lib/auth/session-cookies.ts so `next build`
+        # can complete. If real secrets are added to the repo, they take priority.
         env:
-          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL || 'https://placeholder.supabase.co' }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'ci-build-placeholder-anon-key' }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY || 'ci-build-placeholder-service-role-key' }}
+          OPEN_ROUTER_KEY: ${{ secrets.OPEN_ROUTER_KEY || 'ci-build-placeholder-openrouter-key' }}
+          SESSION_SECRET: ${{ secrets.SESSION_SECRET || 'ci-build-placeholder-session-secret-not-a-real-key' }}
